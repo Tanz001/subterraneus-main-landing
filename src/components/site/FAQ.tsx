@@ -1,0 +1,86 @@
+import { motion } from "framer-motion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+
+const faqs = [
+  {
+    q: "What services does Subterraneus Inc provide?",
+    a: "We provide horizontal directional drilling, service installation (fiber, coax, copper, dog fences and electrical), outside plant (OSP) construction, and hydro-excavation across the Midwest.",
+  },
+  {
+    q: "Which areas do you serve?",
+    a: "We're headquartered in Janesville, WI and serve communities across Wisconsin, Minnesota, Missouri and North Dakota.",
+  },
+  {
+    q: "Do you work with small or local internet service providers?",
+    a: "Absolutely. We partner with ISPs of every size — from small local providers to national industry leaders — and tailor each project to the customer's needs.",
+  },
+  {
+    q: "What makes Subterraneus Inc different from other construction companies?",
+    a: "Our people-first culture, safety-first approach, and 8+ years of trenchless and underground expertise let us deliver cleaner, faster, more reliable work than typical construction crews.",
+  },
+  {
+    q: "Can you handle large-scale telecom construction projects?",
+    a: "Yes — with 50+ employees, a full fleet of tracked plows, directional drills, excavators and hydro-vacs, we can build outside plant infrastructure from the ground up for projects of any size.",
+  },
+];
+
+export function FAQ() {
+  return (
+    <section id="faq" className="py-24 lg:py-32 bg-muted">
+      <div className="container-tight grid lg:grid-cols-[1fr_1.5fr] gap-16">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
+          <div className="inline-flex items-center gap-3 mb-6">
+            <span className="h-px w-12 bg-primary" />
+            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
+              FAQ
+            </span>
+          </div>
+          <h2 className="font-display text-4xl md:text-5xl font-bold uppercase leading-[1.05]">
+            Frequently<br />asked<br />
+            <span className="lime-strip">questions.</span>
+          </h2>
+          <p className="mt-6 text-muted-foreground">
+            Don't see your question? Reach out — we'd love to talk about your project.
+          </p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, delay: 0.1 }}
+        >
+          <Accordion type="single" collapsible className="w-full">
+            {faqs.map((f, i) => (
+              <AccordionItem
+                key={i}
+                value={`item-${i}`}
+                className="border-b border-foreground/15 py-2"
+              >
+                <AccordionTrigger className="text-left font-display uppercase text-lg lg:text-xl font-semibold hover:no-underline hover:text-primary tracking-wide">
+                  <span className="flex items-center gap-4">
+                    <span className="text-primary text-sm font-mono">0{i + 1}</span>
+                    {f.q}
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground text-base leading-relaxed pl-10">
+                  {f.a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </motion.div>
+      </div>
+    </section>
+  );
+}

@@ -5,6 +5,7 @@ import { About } from "@/components/site/About";
 import { Stats } from "@/components/site/Stats";
 import { Services } from "@/components/site/Services";
 import { Projects } from "@/components/site/Projects";
+import { Testimonials } from "@/components/site/Testimonials";
 import { FAQ } from "@/components/site/FAQ";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
@@ -12,10 +13,17 @@ import { Footer } from "@/components/site/Footer";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Subterraneus Inc — Underground Construction & Telecom Across the Midwest" },
-      { name: "description", content: "People-focused horizontal directional drilling, OSP construction, service installation and hydro-excavation across WI, MN, MO and ND." },
-      { property: "og:title", content: "Subterraneus Inc — Underground Construction & Telecom" },
-      { property: "og:description", content: "Underground construction and telecom infrastructure across the Midwest. Janesville, WI." },
+      { title: "Subterraneus — Precision Daylighting. Powerful Results." },
+      {
+        name: "description",
+        content:
+          "Hydro excavation and utility daylighting that expose underground infrastructure safely and precisely—before you dig.",
+      },
+      { property: "og:title", content: "Subterraneus — Precision Hydro Excavation & Daylighting" },
+      {
+        property: "og:description",
+        content: "Know what's underground before you dig. Water + vacuum excavation for safer utility exposure.",
+      },
       { property: "og:type", content: "website" },
     ],
   }),
@@ -32,6 +40,7 @@ function Index() {
         <Stats />
         <Services />
         <Projects />
+        <Testimonials />
         <FAQ />
         <Contact />
       </main>

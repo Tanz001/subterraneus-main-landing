@@ -21,8 +21,14 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="bg-secondary text-secondary-foreground py-24 lg:py-32 relative overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute -bottom-20 -left-10 font-display text-[18vw] font-bold text-white/[0.03] leading-none select-none">
+    <section
+      id="contact"
+      className="bg-secondary text-secondary-foreground py-24 lg:py-32 relative overflow-hidden"
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -bottom-20 -left-10 font-display text-[16vw] font-bold text-white/[0.03] leading-none select-none"
+      >
         CONTACT
       </div>
 
@@ -40,10 +46,12 @@ export function Contact() {
             </span>
           </div>
           <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold uppercase leading-[1.05]">
-            Ready to start<br />your <span className="lime-strip">project?</span>
+            Ready to expose
+            <br />
+            what&apos;s <span className="lime-strip">underground?</span>
           </h2>
           <p className="mt-6 text-white/70 text-lg">
-            Tell us about the work — we'll get back with a tailored plan and quote within 24 hours.
+            Contact us today to schedule your next daylighting or hydro excavation project.
           </p>
 
           <div className="mt-10 space-y-5">
@@ -79,25 +87,57 @@ export function Contact() {
         >
           <div className="grid sm:grid-cols-2 gap-5">
             <div>
-              <Label htmlFor="first" className="text-white/70 text-xs uppercase tracking-widest">First name</Label>
-              <Input id="first" required className="mt-2 bg-transparent border-0 border-b border-white/20 rounded-none px-0 h-12 text-white focus-visible:ring-0 focus-visible:border-primary" />
+              <Label htmlFor="first" className="text-white/70 text-xs uppercase tracking-widest">
+                First name
+              </Label>
+              <Input
+                id="first"
+                required
+                className="mt-2 bg-transparent border-0 border-b border-white/20 rounded-none px-0 h-12 text-white focus-visible:ring-0 focus-visible:border-primary"
+              />
             </div>
             <div>
-              <Label htmlFor="last" className="text-white/70 text-xs uppercase tracking-widest">Last name</Label>
-              <Input id="last" required className="mt-2 bg-transparent border-0 border-b border-white/20 rounded-none px-0 h-12 text-white focus-visible:ring-0 focus-visible:border-primary" />
+              <Label htmlFor="last" className="text-white/70 text-xs uppercase tracking-widest">
+                Last name
+              </Label>
+              <Input
+                id="last"
+                required
+                className="mt-2 bg-transparent border-0 border-b border-white/20 rounded-none px-0 h-12 text-white focus-visible:ring-0 focus-visible:border-primary"
+              />
             </div>
           </div>
           <div className="mt-5">
-            <Label htmlFor="email" className="text-white/70 text-xs uppercase tracking-widest">Email</Label>
-            <Input id="email" type="email" required className="mt-2 bg-transparent border-0 border-b border-white/20 rounded-none px-0 h-12 text-white focus-visible:ring-0 focus-visible:border-primary" />
+            <Label htmlFor="email" className="text-white/70 text-xs uppercase tracking-widest">
+              Email
+            </Label>
+            <Input
+              id="email"
+              type="email"
+              required
+              className="mt-2 bg-transparent border-0 border-b border-white/20 rounded-none px-0 h-12 text-white focus-visible:ring-0 focus-visible:border-primary"
+            />
           </div>
           <div className="mt-5">
-            <Label htmlFor="phone" className="text-white/70 text-xs uppercase tracking-widest">Phone</Label>
-            <Input id="phone" className="mt-2 bg-transparent border-0 border-b border-white/20 rounded-none px-0 h-12 text-white focus-visible:ring-0 focus-visible:border-primary" />
+            <Label htmlFor="phone" className="text-white/70 text-xs uppercase tracking-widest">
+              Phone
+            </Label>
+            <Input
+              id="phone"
+              className="mt-2 bg-transparent border-0 border-b border-white/20 rounded-none px-0 h-12 text-white focus-visible:ring-0 focus-visible:border-primary"
+            />
           </div>
           <div className="mt-5">
-            <Label htmlFor="msg" className="text-white/70 text-xs uppercase tracking-widest">Tell us about your project</Label>
-            <Textarea id="msg" rows={4} required className="mt-2 bg-transparent border-0 border-b border-white/20 rounded-none px-0 text-white focus-visible:ring-0 focus-visible:border-primary resize-none" />
+            <Label htmlFor="msg" className="text-white/70 text-xs uppercase tracking-widest">
+              Project details
+            </Label>
+            <Textarea
+              id="msg"
+              rows={4}
+              required
+              placeholder="Daylighting, HDD support, emergency exposure…"
+              className="mt-2 bg-transparent border-0 border-b border-white/20 rounded-none px-0 text-white placeholder:text-white/30 focus-visible:ring-0 focus-visible:border-primary resize-none"
+            />
           </div>
 
           <Button
@@ -106,7 +146,7 @@ export function Contact() {
             size="lg"
             className="mt-8 w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-none h-14 font-semibold tracking-wider uppercase"
           >
-            {loading ? "Sending..." : "Send Message"}
+            {loading ? "Sending..." : "Schedule Project"}
             <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
         </motion.form>

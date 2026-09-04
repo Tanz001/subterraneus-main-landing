@@ -1,50 +1,41 @@
-import { motion, useInView, useMotionValue, useTransform, animate } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { motion } from "framer-motion";
 
-function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true });
-  const count = useMotionValue(0);
-  const rounded = useTransform(count, (v) => Math.round(v).toLocaleString() + suffix);
-
-  useEffect(() => {
-    if (inView) {
-      const controls = animate(count, to, { duration: 2, ease: [0.22, 1, 0.36, 1] });
-      return () => controls.stop();
-    }
-  }, [inView, to, count]);
-
-  return <motion.span ref={ref}>{rounded}</motion.span>;
-}
-
-const stats = [
-  { value: 50, suffix: "+", label: "Skilled Employees" },
-  { value: 4, label: "States Served" },
-  { value: 8, suffix: "+", label: "Years In Business" },
-  { value: 1200, suffix: "+", label: "Projects Completed" },
+const values = [
+  { title: "Less Guesswork", line: "Expose before you dig." },
+  { title: "More Visibility", line: "See every crossing and conflict." },
+  { title: "Better Results", line: "Keep crews and utilities safe." },
 ];
 
 export function Stats() {
   return (
-    <section className="bg-primary text-primary-foreground py-16 lg:py-20">
-      <div className="container-tight grid grid-cols-2 lg:grid-cols-4 gap-10">
-        {stats.map((s, i) => (
-          <motion.div
-            key={s.label}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: i * 0.1 }}
-            className="text-center lg:text-left border-t-2 border-primary-foreground/20 pt-6"
-          >
-            <div className="font-display text-5xl lg:text-7xl font-bold leading-none">
-              <Counter to={s.value} suffix={s.suffix} />
-            </div>
-            <div className="mt-3 text-xs lg:text-sm font-semibold uppercase tracking-widest">
-              {s.label}
-            </div>
-          </motion.div>
-        ))}
+    <section id="why" className="bg-primary text-primary-foreground py-16 lg:py-20">
+      <div className="container-tight">
+        <div className="mb-12 max-w-2xl">
+          <h2 className="font-display text-3xl md:text-4xl font-bold uppercase leading-tight">
+            Dig smarter. Expose with confidence.
+          </h2>
+          <p className="mt-3 text-primary-foreground/80 text-lg">
+            Underground construction doesn&apos;t have to be a guessing game.
+          </p>
+        </div>
+        <div className="grid md:grid-cols-3 gap-10">
+          {values.map((v, i) => (
+            <motion.div
+              key={v.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className="border-t-2 border-primary-foreground/25 pt-6"
+            >
+              <div className="text-xs font-mono opacity-60 mb-2">0{i + 1}</div>
+              <div className="font-display text-3xl lg:text-4xl font-bold uppercase leading-none">
+                {v.title}
+              </div>
+              <div className="mt-3 text-sm font-medium tracking-wide opacity-85">{v.line}</div>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

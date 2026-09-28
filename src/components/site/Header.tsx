@@ -57,11 +57,11 @@ export function Header() {
 
         <div className="hidden lg:flex items-center gap-3">
           <a
-            href="tel:+16085550123"
+            href="tel:+15732357828"
             className="flex items-center gap-2 text-sm font-medium text-white/80 hover:text-primary"
           >
             <Phone className="h-4 w-4" />
-            (608) 555-0123
+            (573) 235-7828
           </a>
           <Button
             asChild

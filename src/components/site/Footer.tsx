@@ -54,8 +54,8 @@ export function Footer() {
           </div>
           <ul className="space-y-2 text-sm">
             <li>Janesville, WI</li>
-            <li>(608) 555-0123</li>
-            <li>hello@subterraneus.com</li>
+            <li>(573) 235-7828</li>
+            <li>hydro@subterraneus.net</li>
           </ul>
         </div>
       </div>

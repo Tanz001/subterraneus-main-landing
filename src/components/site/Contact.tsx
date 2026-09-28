@@ -57,8 +57,8 @@ export function Contact() {
           <div className="mt-10 space-y-5">
             {[
               { icon: MapPin, label: "Office", value: "Janesville, Wisconsin" },
-              { icon: Phone, label: "Phone", value: "(608) 555-0123" },
-              { icon: Mail, label: "Email", value: "hello@subterraneus.com" },
+              { icon: Phone, label: "Phone", value: "(573) 235-7828" },
+              { icon: Mail, label: "Email", value: "hydro@subterraneus.net" },
               { icon: Clock, label: "Hours", value: "Mon–Fri  ·  7:00 AM – 5:00 PM" },
             ].map((c) => {
               const Icon = c.icon;

@@ -1,89 +1,40 @@
-import { motion } from "framer-motion";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-
-const faqs = [
-  {
-    q: "What is hydro excavation / daylighting?",
-    a: "Hydro excavation uses high-pressure water to break up soil and a powerful vacuum to remove it. Daylighting means exposing underground utilities so crews can see exactly what's there before digging, boring, or trenching.",
-  },
-  {
-    q: "When should I use hydro excavation instead of mechanical digging?",
-    a: "Choose hydro excavation around live utilities, in congested corridors, near sensitive infrastructure, or anywhere mechanical excavators and backhoes raise strike risk. It's the safer, more precise option when visibility matters.",
-  },
-  {
-    q: "Do you support HDD and directional drilling projects?",
-    a: "Yes. We provide daylighting and potholing at crossings, bore paths, and tie-ins so drill crews can identify existing utilities and cross them safely.",
-  },
-  {
-    q: "What utilities can you expose?",
-    a: "Gas, electric, fiber, water, sewer, and other underground infrastructure—at critical crossings, work zones, poles, structures, and emergency conflict locations.",
-  },
-  {
-    q: "Can you respond when a project hits an unexpected utility conflict?",
-    a: "Absolutely. Our emergency utility exposure service rapidly daylights infrastructure when unexpected conditions stop work, so your crew can get moving again with confidence.",
-  },
-];
+import { faqs } from "@/content/site";
 
 export function FAQ() {
   return (
-    <section id="faq" className="py-24 lg:py-32 bg-background">
-      <div className="container-tight grid lg:grid-cols-[1fr_1.5fr] gap-16">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-        >
-          <div className="inline-flex items-center gap-3 mb-6">
-            <span className="h-px w-12 bg-primary" />
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
-              FAQ
-            </span>
-          </div>
-          <h2 className="font-display text-4xl md:text-5xl font-bold uppercase leading-[1.05]">
-            Questions
-            <br />
-            before you
-            <br />
-            <span className="lime-strip">dig.</span>
+    <section id="faq" className="scroll-mt-24 border-t border-foreground/10 py-20 lg:py-28">
+      <div className="container-tight grid gap-10 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-4">
+          <h2 className="font-display text-4xl leading-[1.08] sm:text-5xl">
+            Questions from the field.
           </h2>
-          <p className="mt-6 text-muted-foreground">
-            Don&apos;t see your question? Reach out—we&apos;ll help you plan the right daylighting
-            approach.
+          <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-muted-foreground">
+            If yours is not here, send it with the form. The useful answer is the one that fits
+            the ground you are standing on.
           </p>
-        </motion.div>
+          <a href="#contact" className="cta mt-8">
+            Ask the office
+          </a>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-        >
-          <Accordion type="single" collapsible className="w-full">
-            {faqs.map((f, i) => (
-              <AccordionItem
-                key={i}
-                value={`item-${i}`}
-                className="border-b border-foreground/15 py-2"
-              >
-                <AccordionTrigger className="text-left font-display uppercase text-lg lg:text-xl font-semibold hover:no-underline hover:text-primary tracking-wide">
-                  <span className="flex items-center gap-4">
-                    <span className="text-primary text-sm font-mono">0{i + 1}</span>
-                    {f.q}
-                  </span>
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-base leading-relaxed pl-10">
-                  {f.a}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </motion.div>
+        <Accordion type="single" collapsible defaultValue="item-0" className="lg:col-span-8">
+          {faqs.map((f, i) => (
+            <AccordionItem key={f.q} value={`item-${i}`} className="border-b border-foreground/15">
+              <AccordionTrigger className="py-5 text-left font-display text-xl font-medium hover:text-primary hover:no-underline sm:text-2xl [&_svg]:h-5 [&_svg]:w-5 [&_svg]:text-primary">
+                {f.q}
+              </AccordionTrigger>
+              <AccordionContent className="max-w-2xl pb-5 text-base leading-relaxed text-foreground/80">
+                {f.a}
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
       </div>
     </section>
   );

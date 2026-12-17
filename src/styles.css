@@ -155,10 +155,48 @@
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
   }
 
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  @media (max-width: 1023px) {
+    html { scroll-padding-bottom: 4.75rem; }
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    .marquee-track {
+      animation: none !important;
+      transform: none !important;
+    }
+  }
+}
+
+@keyframes site-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 @layer utilities {
@@ -172,5 +210,30 @@
   .text-stroke {
     -webkit-text-stroke: 1px currentColor;
     color: transparent;
+  }
+  .marquee-track {
+    animation: site-marquee 36s linear infinite;
+  }
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .marquee-mask {
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  }
+  .cta {
+    @apply inline-flex h-12 cursor-pointer items-center justify-center gap-2 bg-primary px-6 text-sm font-semibold uppercase tracking-wider text-primary-foreground transition-[transform,background-color] duration-200 hover:bg-primary/90 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-60;
+  }
+  .cta-ghost {
+    @apply inline-flex h-12 cursor-pointer items-center justify-center border border-white/35 px-6 text-sm font-semibold uppercase tracking-wider text-white transition-colors duration-200 hover:bg-white hover:text-secondary;
+  }
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[80] focus:inline-flex focus:h-11 focus:items-center focus:bg-primary focus:px-4 focus:text-sm focus:font-semibold focus:uppercase focus:tracking-wider focus:text-primary-foreground;
   }
 }

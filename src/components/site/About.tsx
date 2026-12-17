@@ -1,62 +1,106 @@
-import { motion } from "framer-motion";
-import van from "@/assets/van.jpeg";
-import truck1 from "@/assets/truck1.jpeg";
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import crew from "@/assets/site/work-12577.webp";
+import { coverage, values } from "@/content/site";
+
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export function About() {
-  return (
-    <section id="about" className="py-24 lg:py-32 bg-background">
-      <div className="container-tight grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-        <motion.div
-          initial={{ opacity: 0, x: -40 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
-        >
-          <div className="inline-flex items-center gap-3 mb-6">
-            <span className="h-px w-12 bg-primary" />
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
-              Hydro Excavation
-            </span>
-          </div>
-          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold uppercase leading-[1.05]">
-            Safer. More precise.
-            <br />
-            <span className="lime-strip">Clear visibility</span>
-            <br />
-            underground.
-          </h2>
-          <p className="mt-8 text-lg text-muted-foreground leading-relaxed">
-            Our hydro excavation services provide a safer, more precise way to expose underground
-            utilities and infrastructure. Using high-pressure water and industrial-strength vacuum
-            excavation, we remove soil without relying on traditional mechanical digging
-            methods—giving your crew a clear view of what&apos;s beneath the surface.
-          </p>
-        </motion.div>
+  const reduce = useReducedMotion();
+  const [place, setPlace] = useState(0);
+  const selected = coverage[place];
 
-        <motion.div
-          initial={{ opacity: 0, x: 40 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, delay: 0.15 }}
-          className="relative"
-        >
-          <div className="relative aspect-[4/5] overflow-hidden">
-            <img
-              src={truck1}
-              alt="Subterraneus hydro excavation truck"
-              loading="lazy"
-              className="h-full w-full object-cover"
-            />
+  return (
+    <section id="about" className="scroll-mt-24 py-20 lg:py-28">
+      <div className="container-tight grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:sticky lg:top-28 lg:col-span-5">
+          <motion.img
+            src={crew}
+            alt="Three Subterraneus crew members standing in front of a company truck"
+            className="aspect-[4/5] w-full object-cover object-center"
+            loading="lazy"
+            initial={reduce ? false : { clipPath: "inset(8% 8% 8% 8%)" }}
+            whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.9, ease }}
+          />
+        </div>
+
+        <div className="lg:col-span-7">
+          <h2 className="max-w-xl font-display text-4xl leading-[1.08] sm:text-5xl">
+            A people-focused underground construction company.
+          </h2>
+          <div className="mt-8 max-w-xl space-y-5 text-lg leading-relaxed text-foreground/80">
+            <p>
+              Subterraneus Inc was founded in 2017 as an owner-operated drop construction company
+              in southwest Wisconsin. The mission stayed simple as the company grew: support the
+              people doing the work, and deliver the cleanest, highest-quality plant to clients
+              and the communities they serve.
+            </p>
+            <p>
+              Today that is more than 50 employees and service partners, with locations in
+              Wisconsin, Minnesota, Missouri, North Dakota, and Michigan. The specialty is telecommunications
+              construction and infrastructure support for internet providers of every size, from
+              a local ISP to a national carrier.
+            </p>
           </div>
-          <div className="absolute -bottom-8 -left-6 hidden md:block w-1/2 aspect-[4/3] overflow-hidden border-8 border-background shadow-[var(--shadow-elegant)]">
-            <img
-              src={van}
-              alt="Subterraneus service fleet"
-              loading="lazy"
-              className="h-full w-full object-cover"
-            />
+
+          <div className="mt-12 max-w-2xl">
+            <p className="text-sm text-muted-foreground">Where crews are working</p>
+            <div
+              role="tablist"
+              aria-label="Service states"
+              className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5"
+            >
+              {coverage.map((item, i) => {
+                const on = i === place;
+                return (
+                  <button
+                    key={item.state}
+                    type="button"
+                    role="tab"
+                    aria-selected={on}
+                    aria-controls="coverage-panel"
+                    onClick={() => setPlace(i)}
+                    className={`min-h-12 cursor-pointer px-3 text-left text-sm font-semibold transition-colors ${
+                      on
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-muted text-foreground hover:bg-foreground hover:text-background"
+                    }`}
+                  >
+                    {item.state}
+                  </button>
+                );
+              })}
+            </div>
+            <div id="coverage-panel" role="tabpanel" className="mt-4 min-h-[4.5rem]">
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={selected.state}
+                  className="max-w-xl text-[15px] leading-relaxed text-foreground/80"
+                  initial={reduce ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduce ? undefined : { opacity: 0, y: -6 }}
+                  transition={{ duration: 0.25, ease }}
+                >
+                  {selected.detail}
+                </motion.p>
+              </AnimatePresence>
+            </div>
           </div>
-        </motion.div>
+
+          <dl className="mt-10 grid max-w-2xl gap-x-10 gap-y-8 sm:grid-cols-2">
+            {values.map((v) => (
+              <div
+                key={v.title}
+                className="border-t border-foreground/15 pt-4 transition-colors hover:border-primary"
+              >
+                <dt className="font-display text-2xl">{v.title}</dt>
+                <dd className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{v.body}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   );

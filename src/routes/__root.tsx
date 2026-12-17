@@ -74,15 +74,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Subterraneus — Precision Hydro Excavation & Daylighting" },
-      { name: "description", content: "Know what's underground before you dig. Precision hydro excavation and utility daylighting for contractors, utilities, and municipalities." },
+      { title: "Subterraneus Inc — Telecom & Underground Construction" },
+      {
+        name: "description",
+        content:
+          "Telecom and underground construction from Janesville, Wisconsin. Service drops, directional drilling, outside plant, and hydro excavation across the Midwest.",
+      },
       { name: "author", content: "Subterraneus Inc" },
-      { property: "og:title", content: "Subterraneus — Precision Hydro Excavation & Daylighting" },
-      { property: "og:description", content: "Safer, more precise daylighting with high-pressure water and industrial vacuum excavation." },
+      { property: "og:title", content: "Subterraneus Inc — Telecom & Underground Construction" },
+      {
+        property: "og:description",
+        content:
+          "Service drops, directional drilling, outside plant, and hydro excavation for ISPs across Wisconsin, Minnesota, Missouri, North Dakota, and Michigan.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Subterraneus — Precision Hydro Excavation & Daylighting" },
-      { name: "twitter:description", content: "Know what's underground before you dig." },
+      { name: "twitter:title", content: "Subterraneus Inc — Telecom & Underground Construction" },
+      { name: "twitter:description", content: "Telecom and underground construction across the Midwest." },
     ],
     links: [
       {
@@ -93,7 +101,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap",
       },
     ],
   }),

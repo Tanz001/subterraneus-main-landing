@@ -1,190 +1,184 @@
-import { motion } from "framer-motion";
-import {
-  Shield,
-  Crosshair,
-  Droplets,
-  HardHat,
-  Zap,
-  Search,
-  Building2,
-  ArrowUpRight,
-} from "lucide-react";
+import { useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import drops from "@/assets/site/work-13329.webp";
+import drill from "@/assets/site/work-15694.webp";
+import plant from "@/assets/site/work-12740.webp";
+import hydro from "@/assets/site/work-16452.webp";
+import { capabilities, reasons, services } from "@/content/site";
 
-const reasons = [
-  {
-    icon: Shield,
-    title: "Protect Underground Utilities",
-    desc: "Expose gas, electric, fiber, water, sewer, and other underground infrastructure with precision—helping reduce the risk of costly utility strikes and damage.",
-  },
-  {
-    icon: Crosshair,
-    title: "Precision Excavation",
-    desc: "Hydro excavation allows us to dig exactly where you need us to, making it ideal for congested utility corridors and sensitive work areas.",
-  },
-  {
-    icon: Droplets,
-    title: "Water + Vacuum Technology",
-    desc: "High-pressure water breaks up the soil while our powerful vacuum system removes the material quickly and efficiently.",
-  },
-  {
-    icon: HardHat,
-    title: "Safer Than Mechanical Digging",
-    desc: "Minimize the risk associated with excavators, backhoes, and other mechanical digging around existing utilities and infrastructure.",
-  },
-  {
-    icon: Zap,
-    title: "Fast, Efficient & Productive",
-    desc: "Our crews are focused on getting the excavation completed efficiently so your project can keep moving.",
-  },
-  {
-    icon: Search,
-    title: "Daylighting & Utility Locating",
-    desc: "Expose utilities at critical crossing points, tie-ins, bore paths, and work zones so crews can see exactly what they're working around.",
-  },
-  {
-    icon: Building2,
-    title: "Built for Construction",
-    desc: "From major infrastructure projects to residential service work, our equipment and crews support contractors, utility companies, municipalities, and excavation teams.",
-  },
+const photos = [drops, drill, plant, hydro];
+const alts = [
+  "A fiber reel and open handhole beside a sidewalk during a service installation",
+  "A directional drill operator feeding rods into the ground",
+  "An operator running a tracked machine beside a Vermeer support trailer",
+  "A crew exposing a line at a utility pole",
 ];
 
-const daylighting = [
-  {
-    title: "Utility Daylighting",
-    desc: "Precisely expose existing underground utilities before excavation, boring, trenching, or construction.",
-  },
-  {
-    title: "Crossings & Utility Verification",
-    desc: "Expose utilities at proposed crossing locations to verify depth, location, and alignment.",
-  },
-  {
-    title: "HDD Support",
-    desc: "Daylighting and potholing support for horizontal directional drilling—helping drill crews identify and safely cross existing utilities.",
-  },
-  {
-    title: "Pole & Structure Excavation",
-    desc: "Remove soil around utility poles, structures, foundations, and other difficult-to-access areas.",
-  },
-  {
-    title: "Trenching & Excavation",
-    desc: "Use hydro excavation where traditional excavation methods are too aggressive, restrictive, or risky.",
-  },
-  {
-    title: "Emergency Utility Exposure",
-    desc: "Rapidly expose underground infrastructure when unexpected conditions or utility conflicts bring a project to a halt.",
-  },
-];
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Services() {
+  const reduce = useReducedMotion();
+  const [active, setActive] = useState(0);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const service = services[active];
+
+  const select = (index: number, fromKeyboard = false) => {
+    const next = (index + services.length) % services.length;
+    setActive(next);
+    if (fromKeyboard) {
+      queueMicrotask(() => tabRefs.current[next]?.focus());
+    }
+  };
+
   return (
     <>
-      <section className="py-24 lg:py-32 bg-secondary text-secondary-foreground relative overflow-hidden">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-10 right-0 font-display text-[18vw] font-bold text-white/[0.03] leading-none select-none whitespace-nowrap"
-        >
-          WHY HYDRO
-        </div>
-
-        <div className="container-tight relative">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-3 mb-6">
-              <span className="h-px w-12 bg-primary" />
-              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">
-                Why choose hydro excavation
-              </span>
-            </div>
-            <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold uppercase leading-[1.05]">
-              Precision where it matters most.
+      <section id="services" className="scroll-mt-24 py-20 lg:py-28">
+        <div className="container-tight">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-4xl leading-[1.08] sm:text-5xl">
+              Services, from the drop to the backbone.
             </h2>
+            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+              Built for five Midwest states. Each job is scoped to
+              the community and the plant already in the ground.
+            </p>
           </div>
 
-          <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/10">
-            {reasons.map((s, i) => {
-              const Icon = s.icon;
-              return (
+          <div className="mt-12 grid items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
+            <div
+              role="tablist"
+              aria-label="Services"
+              aria-orientation="vertical"
+              className="flex flex-col lg:col-span-5"
+              onKeyDown={(e) => {
+                if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+                  e.preventDefault();
+                  select(active + 1, true);
+                }
+                if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+                  e.preventDefault();
+                  select(active - 1, true);
+                }
+                if (e.key === "Home") {
+                  e.preventDefault();
+                  select(0, true);
+                }
+                if (e.key === "End") {
+                  e.preventDefault();
+                  select(services.length - 1, true);
+                }
+              }}
+            >
+              {services.map((item, i) => {
+                const selected = i === active;
+                return (
+                  <button
+                    key={item.title}
+                    ref={(el) => {
+                      tabRefs.current[i] = el;
+                    }}
+                    type="button"
+                    role="tab"
+                    id={`service-tab-${i}`}
+                    aria-selected={selected}
+                    aria-controls="service-panel"
+                    tabIndex={selected ? 0 : -1}
+                    onClick={() => select(i)}
+                    onMouseEnter={() => {
+                      if (!reduce && window.matchMedia("(hover: hover)").matches) select(i);
+                    }}
+                    className={`min-h-16 cursor-pointer border-l-4 px-5 py-5 text-left transition-colors ${
+                      selected
+                        ? "border-primary bg-secondary text-white"
+                        : "border-transparent hover:bg-muted"
+                    }`}
+                  >
+                    <span className={`block text-sm ${selected ? "text-primary" : "text-muted-foreground"}`}>
+                      {item.kicker}
+                    </span>
+                    <span className="mt-1 block font-display text-2xl leading-tight">{item.title}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div
+              role="tabpanel"
+              id="service-panel"
+              aria-labelledby={`service-tab-${active}`}
+              className="lg:col-span-7"
+            >
+              <AnimatePresence mode="wait">
                 <motion.div
-                  key={s.title}
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.55, delay: (i % 3) * 0.08 }}
-                  className="group relative bg-secondary p-8 lg:p-10 hover:bg-primary hover:text-primary-foreground transition-colors duration-500"
+                  key={service.title}
+                  initial={reduce ? false : { opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduce ? undefined : { opacity: 0, y: -10 }}
+                  transition={{ duration: 0.35, ease }}
                 >
-                  <div className="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <ArrowUpRight className="h-5 w-5" />
+                  <div className="overflow-hidden bg-secondary">
+                    <motion.img
+                      src={photos[active]}
+                      alt={alts[active]}
+                      className="aspect-[4/3] w-full object-cover"
+                      initial={reduce ? false : { scale: 1.06 }}
+                      animate={{ scale: 1 }}
+                      transition={{ duration: 0.7, ease }}
+                    />
                   </div>
-                  <Icon
-                    className="h-10 w-10 text-primary group-hover:text-primary-foreground transition-colors"
-                    strokeWidth={1.5}
-                  />
-                  <div className="mt-8 text-xs font-mono opacity-60">
-                    {String(i + 1).padStart(2, "0")}
-                  </div>
-                  <h3 className="mt-2 font-display text-xl font-bold uppercase leading-tight">
-                    {s.title}
-                  </h3>
-                  <p className="mt-4 text-sm leading-relaxed text-white/70 group-hover:text-primary-foreground/85 transition-colors">
-                    {s.desc}
-                  </p>
+                  <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/80">{service.body}</p>
                 </motion.div>
-              );
-            })}
+              </AnimatePresence>
+            </div>
+          </div>
+
+          <div className="mt-16 grid gap-10 border-t border-foreground/15 pt-12 md:grid-cols-3 lg:gap-16">
+            {capabilities.map((group) => (
+              <div key={group.title}>
+                <h3 className="font-display text-2xl">{group.title}</h3>
+                <ul className="mt-4 space-y-2 text-[15px] leading-relaxed text-foreground/80">
+                  {group.items.map((item) => (
+                    <li key={item} className="flex gap-3">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-primary" aria-hidden />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section id="services" className="py-24 lg:py-32 bg-background">
-        <div className="container-tight">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="max-w-3xl"
-          >
-            <div className="inline-flex items-center gap-3 mb-6">
-              <span className="h-px w-12 bg-primary" />
-              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
-                Our daylighting services
-              </span>
-            </div>
-            <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold uppercase leading-[1.05]">
-              Built for the work
-              <br />
-              under your boots.
-            </h2>
-            <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-              Whether you&apos;re preparing for an HDD installation, verifying existing utilities,
-              investigating an unknown line, or working in a congested right-of-way—we give you the
-              visibility to make informed decisions.
+      <section id="why" className="scroll-mt-24 bg-secondary text-secondary-foreground">
+        <div className="container-tight grid gap-12 py-20 lg:grid-cols-12 lg:py-28">
+          <div className="lg:col-span-5">
+            <h2 className="font-display text-4xl leading-[1.08] sm:text-5xl">Why crews call.</h2>
+            <p className="mt-5 max-w-sm text-lg leading-relaxed text-white/75">
+              Expertise, safety, and work that shows up on time. The August 2025 cover of Dig
+              Different featured the company for that standard.
             </p>
-          </motion.div>
-
-          <div className="mt-16 grid md:grid-cols-2 gap-x-12 gap-y-0">
-            {daylighting.map((item, i) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: (i % 2) * 0.08 }}
-                className="border-t border-foreground/15 py-8 group"
-              >
-                <div className="flex items-start gap-5">
-                  <span className="font-mono text-sm text-primary mt-1">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <div>
-                    <h3 className="font-display text-2xl font-bold uppercase tracking-wide group-hover:text-primary transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="mt-3 text-muted-foreground leading-relaxed">{item.desc}</p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+            <a href="#contact" className="cta mt-8">
+              Talk to the office
+            </a>
           </div>
+          <ul className="lg:col-span-7">
+            {reasons.map((reason, i) => (
+              <motion.li
+                key={reason}
+                className="group flex items-baseline gap-4 border-t border-white/15 py-5 font-display text-2xl leading-tight sm:text-3xl"
+                initial={reduce ? false : { opacity: 0, x: 24 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.45, delay: reduce ? 0 : i * 0.06, ease }}
+              >
+                <span className="text-primary/50 transition-colors group-hover:text-primary" aria-hidden>
+                  /
+                </span>
+                {reason}
+              </motion.li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

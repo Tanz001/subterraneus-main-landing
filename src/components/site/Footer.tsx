@@ -1,68 +1,57 @@
+import { ArrowUp } from "lucide-react";
 import logo from "@/assets/sub-logo.jpeg";
+import { company, nav } from "@/content/site";
 
 export function Footer() {
   return (
-    <footer className="bg-black text-white/70">
-      <div className="container-tight py-16 grid md:grid-cols-4 gap-10">
-        <div className="md:col-span-2">
+    <footer className="bg-secondary text-secondary-foreground">
+      <div className="container-tight grid gap-12 py-16 md:grid-cols-12">
+        <div className="md:col-span-6">
           <img src={logo} alt="Subterraneus" className="h-16 w-auto rounded-sm" />
-          <p className="mt-5 max-w-sm text-sm leading-relaxed">
-            Precision hydro excavation and utility daylighting. Know what&apos;s underground before
-            you dig.
+          <p className="mt-4 text-sm italic text-primary">{company.motto}</p>
+          <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-white/75">
+            Telecom and underground construction from Janesville, Wisconsin.
           </p>
         </div>
-        <div>
-          <div className="text-white text-xs uppercase tracking-widest font-semibold mb-4">
-            Navigate
-          </div>
-          <ul className="space-y-2 text-sm">
-            <li>
-              <a href="#about" className="hover:text-primary">
-                About
-              </a>
-            </li>
-            <li>
-              <a href="#services" className="hover:text-primary">
-                Services
-              </a>
-            </li>
-            <li>
-              <a href="#fleet" className="hover:text-primary">
-                Fleet
-              </a>
-            </li>
-            <li>
-              <a href="#testimonials" className="hover:text-primary">
-                Clients
-              </a>
-            </li>
-            <li>
-              <a href="#faq" className="hover:text-primary">
-                FAQ
-              </a>
-            </li>
-            <li>
-              <a href="#contact" className="hover:text-primary">
-                Contact
-              </a>
-            </li>
+        <div className="md:col-span-3">
+          <p className="text-[15px] text-white/55">Pages</p>
+          <ul className="mt-4 space-y-2 text-[15px]">
+            {nav.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="transition-colors hover:text-primary">
+                  {l.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
-        <div>
-          <div className="text-white text-xs uppercase tracking-widest font-semibold mb-4">
-            Contact
-          </div>
-          <ul className="space-y-2 text-sm">
-            <li>Janesville, WI</li>
-            <li>(573) 235-7828</li>
-            <li>hydro@subterraneus.net</li>
+        <div className="md:col-span-3">
+          <p className="text-[15px] text-white/55">Contact</p>
+          <ul className="mt-4 space-y-2 text-[15px]">
+            <li>{company.place}</li>
+            <li>
+              <a href={company.phoneHref} className="transition-colors hover:text-primary">
+                {company.phoneDisplay}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${company.email}`} className="break-all transition-colors hover:text-primary">
+                {company.email}
+              </a>
+            </li>
           </ul>
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="container-tight py-6 flex flex-col md:flex-row justify-between gap-3 text-xs text-white/50">
-          <div>© {new Date().getFullYear()} Subterraneus Inc. All rights reserved.</div>
-          <div className="italic">Qui vivunt sub terra.</div>
+        <div className="container-tight flex flex-wrap items-center justify-between gap-3 py-5 text-[13px] text-white/55">
+          <p>© {new Date().getFullYear()} Subterraneus Inc. All rights reserved.</p>
+          <a
+            href="#home"
+            className="inline-flex h-11 items-center gap-2 text-white/80 transition-colors hover:text-primary"
+          >
+            Back to top
+            <ArrowUp className="h-4 w-4" aria-hidden />
+          </a>
         </div>
       </div>
     </footer>

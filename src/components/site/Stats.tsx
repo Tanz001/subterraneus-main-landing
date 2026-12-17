@@ -1,41 +1,77 @@
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { useInView, useReducedMotion } from "framer-motion";
 
-const values = [
-  { title: "Less Guesswork", line: "Expose before you dig." },
-  { title: "More Visibility", line: "See every crossing and conflict." },
-  { title: "Better Results", line: "Keep crews and utilities safe." },
+const facts = [
+  {
+    value: 2017,
+    suffix: "",
+    title: "Founded",
+    body: "Started as an owner-operated drop company in southwest Wisconsin.",
+  },
+  {
+    value: 50,
+    suffix: "+",
+    title: "People",
+    body: "Employees and service partners, grown from a small crew.",
+  },
+  {
+    value: 5,
+    suffix: "",
+    title: "States",
+    body: "Wisconsin, Minnesota, Missouri, North Dakota, and Michigan, with room for the right job beyond them.",
+  },
 ];
+
+function Count({ value }: { value: number }) {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const [current, setCurrent] = useState(reduce ? value : 0);
+
+  useEffect(() => {
+    if (!inView) return;
+    if (reduce) {
+      setCurrent(value);
+      return;
+    }
+    const start = performance.now();
+    let frame = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / 900);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setCurrent(Math.round(value * eased));
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [inView, reduce, value]);
+
+  return (
+    <span ref={ref} className="tabular-nums">
+      {current}
+    </span>
+  );
+}
 
 export function Stats() {
   return (
-    <section id="why" className="bg-primary text-primary-foreground py-16 lg:py-20">
-      <div className="container-tight">
-        <div className="mb-12 max-w-2xl">
-          <h2 className="font-display text-3xl md:text-4xl font-bold uppercase leading-tight">
-            Dig smarter. Expose with confidence.
-          </h2>
-          <p className="mt-3 text-primary-foreground/80 text-lg">
-            Underground construction doesn&apos;t have to be a guessing game.
-          </p>
-        </div>
-        <div className="grid md:grid-cols-3 gap-10">
-          {values.map((v, i) => (
-            <motion.div
-              key={v.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="border-t-2 border-primary-foreground/25 pt-6"
-            >
-              <div className="text-xs font-mono opacity-60 mb-2">0{i + 1}</div>
-              <div className="font-display text-3xl lg:text-4xl font-bold uppercase leading-none">
-                {v.title}
-              </div>
-              <div className="mt-3 text-sm font-medium tracking-wide opacity-85">{v.line}</div>
-            </motion.div>
-          ))}
-        </div>
+    <section aria-label="Company facts" className="bg-primary text-primary-foreground">
+      <div className="container-tight grid md:grid-cols-3">
+        {facts.map((fact, i) => (
+          <div
+            key={fact.title}
+            className={`py-8 lg:py-10 ${i > 0 ? "md:border-l md:border-primary-foreground/25 md:pl-8" : ""} ${
+              i < facts.length - 1 ? "border-b md:border-b-0 border-primary-foreground/25" : ""
+            }`}
+          >
+            <p className="font-display text-5xl lg:text-6xl leading-none">
+              <Count value={fact.value} />
+              {fact.suffix}
+            </p>
+            <h2 className="mt-3 font-display text-2xl leading-tight">{fact.title}</h2>
+            <p className="mt-2 max-w-xs text-[15px] leading-relaxed text-primary-foreground/80">{fact.body}</p>
+          </div>
+        ))}
       </div>
     </section>
   );

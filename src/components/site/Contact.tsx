@@ -1,155 +1,255 @@
-import { motion } from "framer-motion";
-import { useState } from "react";
-import { ArrowRight, MapPin, Phone, Mail, Clock } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { useRef } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { toast } from "sonner";
+import { company, quoteTypes } from "@/content/site";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { toast } from "sonner";
+
+const fieldClass =
+  "mt-2 h-12 rounded-none border-0 border-b border-white/25 bg-transparent px-0 text-base text-white shadow-none placeholder:text-white/40 focus-visible:ring-0 focus-visible:border-primary";
+
+const schema = z.object({
+  first: z.string().trim().min(1, "Enter a first name"),
+  last: z.string().trim().min(1, "Enter a last name"),
+  email: z.string().trim().min(1, "Enter an email").email("Enter a valid email"),
+  phone: z.string().trim().optional(),
+  service: z.string().min(1, "Pick a service"),
+  message: z.string().trim().min(10, "Tell us a little more about the job"),
+});
+
+type FormValues = z.infer<typeof schema>;
 
 export function Contact() {
-  const [loading, setLoading] = useState(false);
+  const summaryRef = useRef<HTMLDivElement>(null);
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    watch,
+    formState: { errors, isSubmitting, isSubmitted },
+  } = useForm<FormValues>({
+    resolver: zodResolver(schema),
+    mode: "onBlur",
+    defaultValues: {
+      first: "",
+      last: "",
+      email: "",
+      phone: "",
+      service: "Service drop",
+      message: "",
+    },
+  });
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      toast.success("Thanks! We'll be in touch within 24 hours.");
-      (e.target as HTMLFormElement).reset();
-    }, 900);
+  const service = watch("service");
+  const errorList = Object.entries(errors) as Array<[keyof FormValues, { message?: string }]>;
+
+  const onSubmit = (data: FormValues) => {
+    const body = [
+      `Name: ${data.first} ${data.last}`,
+      `Email: ${data.email}`,
+      data.phone ? `Phone: ${data.phone}` : "",
+      `Service: ${data.service}`,
+      "",
+      data.message,
+    ]
+      .filter((line, i, arr) => line !== "" || (i > 0 && arr[i - 1] !== ""))
+      .join("\n");
+
+    toast.success("Opening your email app", {
+      description: `Addressed to ${company.email}`,
+    });
+    window.location.href = `mailto:${company.email}?subject=${encodeURIComponent(
+      `${data.service} — ${data.first} ${data.last}`,
+    )}&body=${encodeURIComponent(body)}`;
   };
 
   return (
-    <section
-      id="contact"
-      className="bg-secondary text-secondary-foreground py-24 lg:py-32 relative overflow-hidden"
-    >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -bottom-20 -left-10 font-display text-[16vw] font-bold text-white/[0.03] leading-none select-none"
-      >
-        CONTACT
-      </div>
-
-      <div className="container-tight relative grid lg:grid-cols-2 gap-16">
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-        >
-          <div className="inline-flex items-center gap-3 mb-6">
-            <span className="h-px w-12 bg-primary" />
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">
-              Get in touch
-            </span>
-          </div>
-          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold uppercase leading-[1.05]">
-            Ready to expose
-            <br />
-            what&apos;s <span className="lime-strip">underground?</span>
+    <section id="contact" className="scroll-mt-24 bg-secondary py-20 text-secondary-foreground lg:py-28">
+      <div className="container-tight grid gap-14 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <h2 className="font-display text-4xl leading-[1.08] sm:text-5xl">
+            Ready to start the project?
           </h2>
-          <p className="mt-6 text-white/70 text-lg">
-            Contact us today to schedule your next daylighting or hydro excavation project.
+          <p className="mt-5 max-w-md text-lg leading-relaxed text-white/75">
+            Planning a build, checking whether a service fits, or lining up support for an ISP.
+            Send the details and the team will answer.
           </p>
 
-          <div className="mt-10 space-y-5">
-            {[
-              { icon: MapPin, label: "Office", value: "Janesville, Wisconsin" },
-              { icon: Phone, label: "Phone", value: "(573) 235-7828" },
-              { icon: Mail, label: "Email", value: "hydro@subterraneus.net" },
-              { icon: Clock, label: "Hours", value: "Mon–Fri  ·  7:00 AM – 5:00 PM" },
-            ].map((c) => {
-              const Icon = c.icon;
-              return (
-                <div key={c.label} className="flex items-center gap-4 group">
-                  <div className="h-12 w-12 flex items-center justify-center border border-white/15 group-hover:bg-primary group-hover:border-primary group-hover:text-primary-foreground transition-colors">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs uppercase tracking-widest text-white/50">{c.label}</div>
-                    <div className="text-white font-medium">{c.value}</div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </motion.div>
-
-        <motion.form
-          onSubmit={onSubmit}
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="bg-white/[0.04] border border-white/10 p-8 lg:p-10 backdrop-blur-sm"
-        >
-          <div className="grid sm:grid-cols-2 gap-5">
+          <dl className="mt-10 space-y-6">
             <div>
-              <Label htmlFor="first" className="text-white/70 text-xs uppercase tracking-widest">
+              <dt className="text-[15px] text-white/55">Office</dt>
+              <dd className="mt-1 text-lg">{company.place}</dd>
+            </div>
+            <div>
+              <dt className="text-[15px] text-white/55">Phone</dt>
+              <dd className="mt-1 text-lg">
+                <a href={company.phoneHref} className="underline underline-offset-4 hover:text-primary">
+                  {company.phoneDisplay}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[15px] text-white/55">Email</dt>
+              <dd className="mt-1 text-lg break-all">
+                <a href={`mailto:${company.email}`} className="underline underline-offset-4 hover:text-primary">
+                  {company.email}
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <form
+          onSubmit={handleSubmit(onSubmit, () => {
+            requestAnimationFrame(() => summaryRef.current?.focus());
+          })}
+          className="lg:col-span-7 lg:pl-8"
+          noValidate
+        >
+          <div className="h-1.5 w-16 bg-primary" aria-hidden />
+
+          {isSubmitted && errorList.length > 0 && (
+            <div
+              ref={summaryRef}
+              tabIndex={-1}
+              role="alert"
+              className="mt-6 border border-primary/40 bg-black/30 p-4 outline-none"
+            >
+              <p className="font-display text-lg text-primary">There is a problem</p>
+              <ul className="mt-2 space-y-1 text-sm text-white/80">
+                {errorList.map(([name, err]) => (
+                  <li key={name}>
+                    <a href={`#${name}`} className="underline underline-offset-2 hover:text-primary">
+                      {err.message}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <fieldset className="mt-8">
+            <legend className="text-[15px] text-white/80">What do you need?</legend>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {quoteTypes.map((type) => {
+                const on = service === type;
+                return (
+                  <button
+                    key={type}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => setValue("service", type, { shouldValidate: isSubmitted })}
+                    className={`min-h-11 cursor-pointer px-4 text-sm font-semibold transition-colors ${
+                      on
+                        ? "bg-primary text-primary-foreground"
+                        : "border border-white/25 text-white hover:border-primary hover:text-primary"
+                    }`}
+                  >
+                    {type}
+                  </button>
+                );
+              })}
+            </div>
+            <input type="hidden" {...register("service")} />
+          </fieldset>
+
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            <div>
+              <Label htmlFor="first" className="text-[15px] text-white/80">
                 First name
               </Label>
               <Input
                 id="first"
-                required
-                className="mt-2 bg-transparent border-0 border-b border-white/20 rounded-none px-0 h-12 text-white focus-visible:ring-0 focus-visible:border-primary"
+                autoComplete="given-name"
+                aria-invalid={Boolean(errors.first)}
+                aria-describedby={errors.first ? "first-error" : undefined}
+                className={fieldClass}
+                {...register("first")}
               />
+              {errors.first && (
+                <p id="first-error" className="mt-2 text-sm text-primary">
+                  {errors.first.message}
+                </p>
+              )}
             </div>
             <div>
-              <Label htmlFor="last" className="text-white/70 text-xs uppercase tracking-widest">
+              <Label htmlFor="last" className="text-[15px] text-white/80">
                 Last name
               </Label>
               <Input
                 id="last"
-                required
-                className="mt-2 bg-transparent border-0 border-b border-white/20 rounded-none px-0 h-12 text-white focus-visible:ring-0 focus-visible:border-primary"
+                autoComplete="family-name"
+                aria-invalid={Boolean(errors.last)}
+                aria-describedby={errors.last ? "last-error" : undefined}
+                className={fieldClass}
+                {...register("last")}
               />
+              {errors.last && (
+                <p id="last-error" className="mt-2 text-sm text-primary">
+                  {errors.last.message}
+                </p>
+              )}
             </div>
           </div>
-          <div className="mt-5">
-            <Label htmlFor="email" className="text-white/70 text-xs uppercase tracking-widest">
+          <div className="mt-6">
+            <Label htmlFor="email" className="text-[15px] text-white/80">
               Email
             </Label>
             <Input
               id="email"
               type="email"
-              required
-              className="mt-2 bg-transparent border-0 border-b border-white/20 rounded-none px-0 h-12 text-white focus-visible:ring-0 focus-visible:border-primary"
+              autoComplete="email"
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? "email-error" : undefined}
+              className={fieldClass}
+              {...register("email")}
             />
+            {errors.email && (
+              <p id="email-error" className="mt-2 text-sm text-primary">
+                {errors.email.message}
+              </p>
+            )}
           </div>
-          <div className="mt-5">
-            <Label htmlFor="phone" className="text-white/70 text-xs uppercase tracking-widest">
-              Phone
+          <div className="mt-6">
+            <Label htmlFor="phone" className="text-[15px] text-white/80">
+              Phone <span className="font-normal text-white/45">(optional)</span>
             </Label>
             <Input
               id="phone"
-              className="mt-2 bg-transparent border-0 border-b border-white/20 rounded-none px-0 h-12 text-white focus-visible:ring-0 focus-visible:border-primary"
+              type="tel"
+              autoComplete="tel"
+              className={fieldClass}
+              {...register("phone")}
             />
           </div>
-          <div className="mt-5">
-            <Label htmlFor="msg" className="text-white/70 text-xs uppercase tracking-widest">
-              Project details
+          <div className="mt-6">
+            <Label htmlFor="message" className="text-[15px] text-white/80">
+              Message
             </Label>
             <Textarea
-              id="msg"
-              rows={4}
-              required
-              placeholder="Daylighting, HDD support, emergency exposure…"
-              className="mt-2 bg-transparent border-0 border-b border-white/20 rounded-none px-0 text-white placeholder:text-white/30 focus-visible:ring-0 focus-visible:border-primary resize-none"
+              id="message"
+              rows={5}
+              aria-invalid={Boolean(errors.message)}
+              aria-describedby={errors.message ? "message-error" : undefined}
+              className={`${fieldClass} h-auto resize-y py-3`}
+              {...register("message")}
             />
+            {errors.message && (
+              <p id="message-error" className="mt-2 text-sm text-primary">
+                {errors.message.message}
+              </p>
+            )}
           </div>
-
-          <Button
-            type="submit"
-            disabled={loading}
-            size="lg"
-            className="mt-8 w-full bg-primary text-primary-foreground hover:bg-primary/90 rounded-none h-14 font-semibold tracking-wider uppercase"
-          >
-            {loading ? "Sending..." : "Schedule Project"}
-            <ArrowRight className="ml-2 h-4 w-4" />
-          </Button>
-        </motion.form>
+          <button type="submit" disabled={isSubmitting} className="cta mt-8 disabled:opacity-60">
+            {isSubmitting ? "Opening email" : "Send message"}
+          </button>
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-white/60">
+            This opens your email app with the message addressed to {company.email}.
+          </p>
+        </form>
       </div>
     </section>
   );

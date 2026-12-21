@@ -38,7 +38,7 @@ export function Contact() {
       last: "",
       email: "",
       phone: "",
-      service: "Service drop",
+      service: "Service installation",
       message: "",
     },
   });
@@ -71,12 +71,15 @@ export function Contact() {
       <div className="container-tight grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <h2 className="font-display text-4xl leading-[1.08] sm:text-5xl">
-            Ready to start the project?
+            Get In Touch With Our Team
           </h2>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-white/75">
-            Planning a build, checking whether a service fits, or lining up support for an ISP.
-            Send the details and the team will answer.
+            Whether you’re planning a new project, need service details, or want to learn more about
+            how we can support your telecom or underground construction needs, our team is here to
+            help. Fill out the form below and we’ll respond promptly with the information you’re
+            looking for.
           </p>
+          <p className="mt-4 font-display text-2xl text-primary">Ready to Start Your Project?</p>
 
           <dl className="mt-10 space-y-6">
             <div>

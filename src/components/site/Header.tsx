@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import { Menu, Phone } from "lucide-react";
-import logo from "@/assets/sub-logo.jpeg";
+import logo from "@/assets/sub-logo.png";
 import { company, nav } from "@/content/site";
 import { useActiveSection } from "@/hooks/use-active-section";
 import {
@@ -39,9 +39,9 @@ export function Header() {
         scrolled || open ? "border-b border-white/10 bg-secondary/95 backdrop-blur-xl" : "bg-transparent"
       }`}
     >
-      <div className="container-tight flex h-20 items-center justify-between gap-6">
+      <div className="container-tight flex h-24 items-center justify-between gap-6">
         <a href="#home" className="shrink-0 cursor-pointer" aria-label="Subterraneus home">
-          <img src={logo} alt="" className="h-14 w-auto rounded-sm" />
+          <img src={logo} alt="" className="h-[4.75rem] w-auto object-contain" />
         </a>
 
         <LayoutGroup>

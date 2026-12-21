@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import crew from "@/assets/site/work-12577.webp";
 import { coverage, values } from "@/content/site";
 
@@ -7,8 +6,6 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 export function About() {
   const reduce = useReducedMotion();
-  const [place, setPlace] = useState(0);
-  const selected = coverage[place];
 
   return (
     <section id="about" className="scroll-mt-24 py-20 lg:py-28">
@@ -28,65 +25,51 @@ export function About() {
 
         <div className="lg:col-span-7">
           <h2 className="max-w-xl font-display text-4xl leading-[1.08] sm:text-5xl">
-            A people-focused underground construction company.
+            Who We Are
           </h2>
           <div className="mt-8 max-w-xl space-y-5 text-lg leading-relaxed text-foreground/80">
             <p>
               Subterraneus Inc was founded in 2017 as an owner-operated drop construction company
-              in southwest Wisconsin. The mission stayed simple as the company grew: support the
-              people doing the work, and deliver the cleanest, highest-quality plant to clients
-              and the communities they serve.
+              in Southwest Wisconsin. Today, we have grown to more than 50 employees and service
+              partners across WI, MN, MO, and ND. Our mission is simple: support our people and
+              deliver the cleanest, highest-quality work to our clients and their communities.
             </p>
             <p>
-              Today that is more than 50 employees and service partners, with locations in
-              Wisconsin, Minnesota, Missouri, North Dakota, and Michigan. The specialty is telecommunications
-              construction and infrastructure support for internet providers of every size, from
-              a local ISP to a national carrier.
+              Subterraneus Inc is a people-focused underground construction company founded in 2017
+              in Southwest Wisconsin. From a small owner-operated team, we’ve grown to over 50
+              employees and service partners across the Midwest. We specialize in telecommunications
+              construction and infrastructure support for ISPs of all sizes — from local providers
+              to major industry leaders.
             </p>
           </div>
 
           <div className="mt-12 max-w-2xl">
-            <p className="text-sm text-muted-foreground">Where crews are working</p>
-            <div
-              role="tablist"
-              aria-label="Service states"
-              className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5"
-            >
-              {coverage.map((item, i) => {
-                const on = i === place;
-                return (
-                  <button
-                    key={item.state}
-                    type="button"
-                    role="tab"
-                    aria-selected={on}
-                    aria-controls="coverage-panel"
-                    onClick={() => setPlace(i)}
-                    className={`min-h-12 cursor-pointer px-3 text-left text-sm font-semibold transition-colors ${
-                      on
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-muted text-foreground hover:bg-foreground hover:text-background"
-                    }`}
-                  >
-                    {item.state}
-                  </button>
-                );
-              })}
-            </div>
-            <div id="coverage-panel" role="tabpanel" className="mt-4 min-h-[4.5rem]">
-              <AnimatePresence mode="wait">
-                <motion.p
-                  key={selected.state}
-                  className="max-w-xl text-[15px] leading-relaxed text-foreground/80"
-                  initial={reduce ? false : { opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduce ? undefined : { opacity: 0, y: -6 }}
-                  transition={{ duration: 0.25, ease }}
+            <p className="text-sm text-muted-foreground">Our Values</p>
+            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-foreground/80">
+              At Subterraneus Inc, we believe in putting people first. We support our team with fair
+              pay, safety, and a strong work environment, because quality work starts with a strong
+              crew. We are committed to delivering clean, precise, and reliable results on every
+              project, built on integrity, consistency, and respect for the communities we serve
+              across the Midwest.
+            </p>
+          </div>
+
+          <div className="mt-12 max-w-2xl">
+            <p className="text-sm text-muted-foreground">Active locations</p>
+            <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {coverage.map((item) => (
+                <li
+                  key={item.state}
+                  className="flex min-h-12 items-center bg-muted px-3 text-sm font-semibold"
                 >
-                  {selected.detail}
-                </motion.p>
-              </AnimatePresence>
-            </div>
+                  {item.state}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-foreground/80">
+              We operate across the Midwest with active locations in Wisconsin, Minnesota, Missouri,
+              and North Dakota. For larger projects, we may also consider work outside these regions.
+            </p>
           </div>
 
           <dl className="mt-10 grid max-w-2xl gap-x-10 gap-y-8 sm:grid-cols-2">

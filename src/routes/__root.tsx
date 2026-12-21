@@ -78,14 +78,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Telecom and underground construction from Janesville, Wisconsin. Service drops, directional drilling, outside plant, and hydro excavation across the Midwest.",
+          "Serving communities across Wisconsin, Minnesota, Missouri, and North Dakota with unparalleled safety, precision, and professionalism.",
       },
       { name: "author", content: "Subterraneus Inc" },
       { property: "og:title", content: "Subterraneus Inc — Telecom & Underground Construction" },
       {
         property: "og:description",
         content:
-          "Service drops, directional drilling, outside plant, and hydro excavation for ISPs across Wisconsin, Minnesota, Missouri, North Dakota, and Michigan.",
+          "Reliable Telecom & Underground Construction Services Across the Midwest.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

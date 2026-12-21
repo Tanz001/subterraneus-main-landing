@@ -12,11 +12,11 @@ export function FAQ() {
       <div className="container-tight grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">
           <h2 className="font-display text-4xl leading-[1.08] sm:text-5xl">
-            Questions from the field.
+            Frequently asked Questions
           </h2>
           <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-muted-foreground">
-            If yours is not here, send it with the form. The useful answer is the one that fits
-            the ground you are standing on.
+            We specialize in telecom and underground construction, including fiber installation,
+            conduit placement, trenching, plowing, utility infrastructure, and ISP support services.
           </p>
           <a href="#contact" className="cta mt-8">
             Ask the office

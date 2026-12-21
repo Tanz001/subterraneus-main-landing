@@ -6,10 +6,10 @@ import plant from "@/assets/site/work-12740.webp";
 import hydro from "@/assets/site/work-16452.webp";
 import { capabilities, reasons, services } from "@/content/site";
 
-const photos = [drops, drill, plant, hydro];
+const photos = [drill, drops, plant, hydro];
 const alts = [
-  "A fiber reel and open handhole beside a sidewalk during a service installation",
   "A directional drill operator feeding rods into the ground",
+  "A fiber reel and open handhole beside a sidewalk during a service installation",
   "An operator running a tracked machine beside a Vermeer support trailer",
   "A crew exposing a line at a utility pole",
 ];
@@ -36,11 +36,13 @@ export function Services() {
         <div className="container-tight">
           <div className="max-w-2xl">
             <h2 className="font-display text-4xl leading-[1.08] sm:text-5xl">
-              Services, from the drop to the backbone.
+              Our Services at a glance
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-              Built for five Midwest states. Each job is scoped to
-              the community and the plant already in the ground.
+              Dedicated to serving our clients and their customers across the midwest with unmatched
+              safety, precision, and professionalism. Our team delivers reliable, tailored solutions
+              that meet the unique needs of each community, ensuring every project is completed with
+              excellence and care.
             </p>
           </div>
 
@@ -153,10 +155,10 @@ export function Services() {
       <section id="why" className="scroll-mt-24 bg-secondary text-secondary-foreground">
         <div className="container-tight grid gap-12 py-20 lg:grid-cols-12 lg:py-28">
           <div className="lg:col-span-5">
-            <h2 className="font-display text-4xl leading-[1.08] sm:text-5xl">Why crews call.</h2>
+            <h2 className="font-display text-4xl leading-[1.08] sm:text-5xl">Why Choose Us</h2>
             <p className="mt-5 max-w-sm text-lg leading-relaxed text-white/75">
-              Expertise, safety, and work that shows up on time. The August 2025 cover of Dig
-              Different featured the company for that standard.
+              Choose us for unmatched expertise, safety, and commitment to delivering high-quality,
+              on-time results every time.
             </p>
             <a href="#contact" className="cta mt-8">
               Talk to the office

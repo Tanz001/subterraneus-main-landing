@@ -1,11 +1,11 @@
 export const company = {
   name: "Subterraneus Inc",
-  place: "Janesville, Wisconsin",
-  phoneDisplay: "(573) 235-7828",
+  place: "Janesville, WI",
+  phoneDisplay: "573-235-7828",
   phoneHref: "tel:+15732357828",
   email: "cxservice@subterraneus.net",
   motto: "Qui vivunt sub terra",
-  states: ["Wisconsin", "Minnesota", "Missouri", "North Dakota", "Michigan"],
+  states: ["Wisconsin", "Minnesota", "Missouri", "North Dakota"],
 };
 
 export const nav = [
@@ -69,23 +69,19 @@ export const articles: Article[] = [
 export const coverage = [
   {
     state: "Wisconsin",
-    detail: "Home in Janesville. The company started here as an owner-operated drop crew, and the office is still here.",
+    detail: "We operate across the Midwest with active locations in Wisconsin, Minnesota, Missouri, and North Dakota.",
   },
   {
     state: "Minnesota",
-    detail: "Crews run telecom and underground work across the state, including neighborhood fiber builds.",
+    detail: "We operate across the Midwest with active locations in Wisconsin, Minnesota, Missouri, and North Dakota.",
   },
   {
     state: "Missouri",
-    detail: "Plant, drops, and directional drilling for ISPs that need a partner already on the ground.",
+    detail: "We operate across the Midwest with active locations in Wisconsin, Minnesota, Missouri, and North Dakota.",
   },
   {
     state: "North Dakota",
-    detail: "Infrastructure work held to the same safety and restoration standard as the home crews.",
-  },
-  {
-    state: "Michigan",
-    detail: "The newest market, opened through the Gateway Fiber partnership and now including work for Brightspeed.",
+    detail: "We operate across the Midwest with active locations in Wisconsin, Minnesota, Missouri, and North Dakota.",
   },
 ] as const;
 
@@ -113,85 +109,85 @@ export const processSteps = [
 ] as const;
 
 export const quoteTypes = [
-  "Service drop",
-  "Directional drilling",
-  "Outside plant",
-  "Hydro excavation",
+  "Service installation",
+  "Horizontal directional drilling",
+  "OSP (Outside Plant Construction)",
+  "Hydro-excavation",
   "Something else",
 ] as const;
 
 export const services = [
   {
-    title: "Service installation",
-    kicker: "Where the company started",
-    body: "Underground drop buries are still the main focus. From communications lines (fiber, coax, or copper) to dog fences and electrical, the drop crews work clean, move efficiently, and treat the person at the end of the line as the customer.",
+    title: "Horizontal Directional Drilling",
+    kicker: "Trenchless excavation",
+    body: "Trenchless excavation is the cleanest and most effective method for low impact underground product placement. We utilize the newest and most sophisticated equipment available to safely and efficiently install our customers products.",
   },
   {
-    title: "Horizontal directional drilling",
-    kicker: "Trenchless placement",
-    body: "Trenchless excavation is the cleanest, lowest-impact way to place product underground. Crews run current drill equipment to install it safely and efficiently, including crossings where open cutting is the wrong call.",
+    title: "Service Installation",
+    kicker: "Underground drop buries",
+    body: "We got our start with underground drop buries and they are still our main focus. From communications lines (fiber, coax or even copper) to dog fences or electrical, our seasoned drop crews are clean, efficient and most importantly, extremely customer service oriented!",
   },
   {
-    title: "Outside plant construction",
-    kicker: "From a short run to hundreds of miles",
-    body: "Tracked plows, directional drills, excavators, and the rest of the fleet. Subterraneus builds outside infrastructure from the ground up, for a single job or a long build, and shows up equipped to finish it.",
+    title: "OSP (Outside Plant Construction)",
+    kicker: "From the ground up",
+    body: "With a fleet of equipment including tracked plows, directional drills, excavators and more. We can build our customers outside infrastructure from the ground up. Small projects or hundreds of miles. We are equipped and experienced and ready to get the job done.",
   },
   {
-    title: "Hydro excavation",
-    kicker: "Daylight it, then keep moving",
-    body: "The safest way to daylight existing utilities, place new product in high-traffic areas, or clean out a spot that is hard to reach. Crews use it whenever it keeps the work cleaner and, more importantly, safe.",
+    title: "Hydro-Excavation",
+    kicker: "Safe utility exposure",
+    body: "The safest way to day light existing utilities, place new products in high traffic areas or just clean out hard to get placed. Hydro-excavation is something we utilize as often as possible to keep things clean and more importantly, SAFE.",
   },
 ] as const;
 
 export const capabilities = [
   {
     title: "Telecom construction",
-    items: ["Fiber placement", "Conduit installation", "Trenching and plowing", "Aerial and underground services"],
+    items: ["Fiber installation", "Conduit placement", "Trenching", "Plowing"],
   },
   {
     title: "Utility infrastructure",
-    items: ["Horizontal directional drilling support", "Locating and mapping", "Site preparation", "Handholes, poles, and restorations"],
+    items: ["Horizontal directional drilling", "Hydro-excavation", "Outside plant construction", "ISP support services"],
   },
   {
     title: "ISP support",
-    items: ["Turn-key construction", "Local providers and national carriers", "Workmanship the end user can live with", "Project planning from one drop to many sites"],
+    items: ["Small local ISPs", "Major telecom providers", "Service drops", "Multi-location projects"],
   },
 ] as const;
 
 export const reasons = [
-  "Skilled, safety-focused crews",
-  "Locations across the Midwest",
-  "Clean, high-quality work",
-  "A real commitment to the people on the crew",
-  "Communication that keeps a job moving",
+  "Skilled & Safety-Focused Team",
+  "Midwest Coverage with Multiple Locations",
+  "Cleanest, Highest-Quality Work",
+  "Commitment to Supporting Our People",
+  "Unmatched Communication",
 ] as const;
 
 export const values = [
-  { title: "People first", body: "Fair pay, a safe job, and a crew worth staying with. The work is only as good as the people doing it." },
-  { title: "Quality work", body: "Clean, consistent, and dependable. Yards, streets, and plant should look like someone cared." },
-  { title: "Integrity", body: "Transparent with the client, reliable on the schedule, and straight about what the ground will allow." },
-  { title: "Community focused", body: "The person who lives on the street is part of the job. Crews work across five Midwest states like they expect to be invited back." },
+  { title: "People First", body: "We support and pay our team fairly." },
+  { title: "Quality Work", body: "Clean, consistent, and dependable results." },
+  { title: "Integrity", body: "Always transparent and reliable." },
+  { title: "Community Focused", body: "Proudly serving Midwest communities." },
 ] as const;
 
 export const faqs = [
   {
     q: "What services does Subterraneus Inc provide?",
-    a: "Telecom and underground construction: fiber installation, conduit, trenching, plowing, utility infrastructure, and ISP support. The main focus is service drops, so the person signing up for new service gets careful work at the house, not just footage in the ground.",
+    a: "We specialize in telecom and underground construction, including fiber installation, conduit placement, trenching, plowing, utility infrastructure, and ISP support services. We work with both small local ISPs and major telecom providers.",
   },
   {
     q: "Which areas do you serve?",
-    a: "Wisconsin, Minnesota, Missouri, North Dakota, and Michigan. Larger projects outside those states are considered when the fit is right.",
+    a: "We operate across the Midwest with active locations in Wisconsin, Minnesota, Missouri, and North Dakota. For larger projects, we may also consider work outside these regions.",
   },
   {
     q: "Do you work with small or local internet service providers?",
-    a: "Yes. Smaller and local ISPs get the same standard of work as the major telecom companies.",
+    a: "Yes. We take pride in supporting smaller and local ISPs, in addition to working with major telecom companies. Every client receives the same level of quality and professionalism.",
   },
   {
-    q: "What makes Subterraneus Inc different?",
-    a: "It is a people-first company. The crew is supported, safety comes first, and the work is held to a clean, precise standard. That reputation put Subterraneus on the August 2025 cover of Dig Different magazine.",
+    q: "What makes Subterraneus Inc different from other construction companies?",
+    a: "We are a people-first company. We support our team, prioritize safety, and maintain high standards of clean, precise workmanship. Our reputation for quality has even earned us a feature on the August 2025 cover of Dig Different magazine.",
   },
   {
-    q: "Can you handle large-scale telecom construction?",
-    a: "Yes. The team, equipment, and experience cover a single local drop and multi-location infrastructure builds.",
+    q: "Can you handle large-scale telecom construction projects?",
+    a: "Absolutely. We have the team, equipment, and experience necessary to manage both small local jobs and large, multi-location telecom infrastructure projects.",
   },
 ] as const;

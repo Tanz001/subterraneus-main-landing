@@ -21,13 +21,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Subterraneus Inc builds telecom and underground infrastructure from Janesville, Wisconsin, serving Wisconsin, Minnesota, Missouri, North Dakota, and Michigan.",
+          "Serving communities across Wisconsin, Minnesota, Missouri, and North Dakota with unparalleled safety, precision, and professionalism.",
       },
       { property: "og:title", content: "Subterraneus Inc — Telecom & Underground Construction" },
       {
         property: "og:description",
         content:
-          "Directional drilling, service drops, outside plant, and hydro excavation for ISPs and utilities across the Midwest.",
+          "Reliable Telecom & Underground Construction Services Across the Midwest.",
       },
       { property: "og:type", content: "website" },
     ],

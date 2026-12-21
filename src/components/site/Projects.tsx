@@ -79,11 +79,11 @@ export function Gallery() {
       <div className="container-tight">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <h2 className="max-w-lg font-display text-4xl leading-[1.08] sm:text-5xl">
-            Jobs in the ground, and the yards put back.
+            Featured Projects Preview
           </h2>
           <p className="max-w-sm text-[15px] leading-relaxed text-muted-foreground">
-            A selection from telecom, underground, and utility work across the Midwest. Open a
-            photo, then use the arrows or the thumbnail strip.
+            Explore over 100+ photos of our telecom, underground, and utility construction projects
+            across the Midwest.
           </p>
         </div>
 

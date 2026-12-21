@@ -90,27 +90,24 @@ export function HeroSlider() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease }}
         >
-          Subterraneus
+          Subterraneus Inc
         </motion.p>
         <motion.h1
-          className="mt-4 max-w-4xl font-display text-4xl font-bold uppercase leading-[0.95] text-white sm:text-5xl lg:text-7xl"
+          className="mt-4 max-w-4xl font-display text-4xl font-bold uppercase leading-[0.95] text-white sm:text-5xl lg:text-6xl"
           initial={reduce ? false : { opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.12, ease }}
         >
-          Telecom and underground
-          <br />
-          construction across
-          <br />
-          the Midwest.
+          Janesville, WI
         </motion.h1>
         <motion.p
-          className="mt-8 max-w-2xl text-xl font-medium text-white/90 sm:text-2xl"
+          className="mt-8 max-w-2xl text-lg font-medium leading-relaxed text-white/90 sm:text-xl"
           initial={reduce ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.24, ease }}
         >
-          Janesville, Wisconsin. Serving Wisconsin, Minnesota, Missouri, North Dakota, and Michigan.
+          Serving communities across Wisconsin, Minnesota, Missouri, and North Dakota with
+          unparalleled safety, precision, and professionalism.
         </motion.p>
         <motion.div
           className="mt-10 flex flex-wrap gap-4"

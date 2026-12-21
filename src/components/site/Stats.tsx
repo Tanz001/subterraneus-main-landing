@@ -6,19 +6,19 @@ const facts = [
     value: 2017,
     suffix: "",
     title: "Founded",
-    body: "Started as an owner-operated drop company in southwest Wisconsin.",
+    body: "Founded in 2017 as an owner-operated drop construction company in Southwest Wisconsin.",
   },
   {
     value: 50,
     suffix: "+",
     title: "People",
-    body: "Employees and service partners, grown from a small crew.",
+    body: "More than 50 employees and service partners across the Midwest.",
   },
   {
-    value: 5,
+    value: 4,
     suffix: "",
     title: "States",
-    body: "Wisconsin, Minnesota, Missouri, North Dakota, and Michigan, with room for the right job beyond them.",
+    body: "Active locations in Wisconsin, Minnesota, Missouri, and North Dakota.",
   },
 ];
 

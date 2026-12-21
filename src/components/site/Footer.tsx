@@ -1,5 +1,5 @@
 import { ArrowUp } from "lucide-react";
-import logo from "@/assets/sub-logo.jpeg";
+import logo from "@/assets/sub-logo.png";
 import { company, nav } from "@/content/site";
 
 export function Footer() {
@@ -7,10 +7,10 @@ export function Footer() {
     <footer className="bg-secondary text-secondary-foreground">
       <div className="container-tight grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-6">
-          <img src={logo} alt="Subterraneus" className="h-16 w-auto rounded-sm" />
-          <p className="mt-4 text-sm italic text-primary">{company.motto}</p>
+          <img src={logo} alt="Subterraneus" className="h-28 w-auto object-contain" />
           <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-white/75">
-            Telecom and underground construction from Janesville, Wisconsin.
+            Subterraneus Inc, Janesville, WI. Serving communities across Wisconsin, Minnesota,
+            Missouri, and North Dakota with unparalleled safety, precision, and professionalism.
           </p>
         </div>
         <div className="md:col-span-3">
@@ -44,7 +44,7 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="container-tight flex flex-wrap items-center justify-between gap-3 py-5 text-[13px] text-white/55">
-          <p>© {new Date().getFullYear()} Subterraneus Inc. All rights reserved.</p>
+          <p>Copyright © All rights reserved - Subterraneus Inc | {new Date().getFullYear()}</p>
           <a
             href="#home"
             className="inline-flex h-11 items-center gap-2 text-white/80 transition-colors hover:text-primary"

@@ -5,6 +5,10 @@ import { articles, type Article } from "@/content/site";
 import drill from "@/assets/site/press-global-trenchless.jpg";
 import crew from "@/assets/site/press-street-insider.png";
 import operator from "@/assets/site/press-dig-different.jpg";
+import siBanner from "@/assets/site/badge-si-banner.png";
+import siLaurel from "@/assets/site/badge-si-laurel.png";
+
+const streetInsider = articles.find((a) => a.publication === "Street Insider");
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const images: Record<Article["image"], string> = { drill, crew, operator };
@@ -56,9 +60,26 @@ export function Press() {
           </div>
 
           <div className="flex items-center gap-4">
-            <p className="hidden text-sm font-semibold sm:block">
-              {articles.map((a) => a.publication).filter((p, i, all) => all.indexOf(p) === i).join(" · ")}
-            </p>
+            {streetInsider && (
+              <a
+                href={streetInsider.href}
+                target="_blank"
+                rel="noreferrer"
+                className="flex flex-wrap items-center gap-3"
+                aria-label="As seen on Street Insider"
+              >
+                <img
+                  src={siLaurel}
+                  alt=""
+                  className="h-11 w-auto object-contain sm:h-12"
+                />
+                <img
+                  src={siBanner}
+                  alt=""
+                  className="h-7 w-auto max-w-[9.5rem] object-contain sm:h-9 sm:max-w-none"
+                />
+              </a>
+            )}
             {scrollable && (
               <div className="flex gap-2">
                 <button
